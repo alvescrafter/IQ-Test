@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IQ Test — Measure Your Cognitive Abilities</title>
+  <meta name="description" content="Take a comprehensive IQ test with 40 questions across 5 categories: Pattern Recognition, Mathematical, Logical Reasoning, Verbal Analogies, and Spatial Reasoning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body class="dark-theme">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <a href="#" class="header-logo" onclick="App.goHome(); return false;">
+      <span class="header-logo-icon">🧠</span>
+      <span>IQ Test</span>
+    </a>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-toggle" title="Toggle theme">
+        <span id="theme-toggle-icon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== LANDING SCREEN ===== -->
+  <div id="landing-screen" class="screen active">
+    <div class="landing-container">
+      <div class="landing-hero">
+        <span class="landing-icon">🧠</span>
+        <h1 class="landing-title">Test Your IQ</h1>
+        <p class="landing-subtitle">
+          Take a comprehensive cognitive assessment with 40 questions across 5 categories.
+          Measure your pattern recognition, mathematical reasoning, logical thinking,
+          verbal ability, and spatial awareness.
+        </p>
+      </div>
+
+      <div class="landing-features">
+        <div class="feature-card">
+          <span class="feature-icon">🧩</span>
+          <div class="feature-title">Pattern Recognition</div>
+          <div class="feature-desc">Identify sequences, patterns, and abstract relationships</div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🔢</span>
+          <div class="feature-title">Mathematical</div>
+          <div class="feature-desc">Number reasoning, arithmetic, and quantitative puzzles</div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🧠</span>
+          <div class="feature-title">Logical Reasoning</div>
+          <div class="feature-desc">Deductive logic, syllogisms, and analytical thinking</div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📝</span>
+          <div class="feature-title">Verbal / Analogies</div>
+          <div class="feature-desc">Word relationships, vocabulary, and verbal comprehension</div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🔮</span>
+          <div class="feature-title">Spatial Reasoning</div>
+          <div class="feature-desc">Mental rotation, 3D visualization, and spatial puzzles</div>
+        </div>
+      </div>
+
+      <div class="landing-actions">
+        <button class="btn-primary" id="btn-start-test">Start Test →</button>
+        <button class="btn-secondary" id="btn-view-history">📊 View History</button>
+      </div>
+
+      <div class="landing-disclaimer">
+        <strong>⚠️ Disclaimer:</strong> This test is designed for entertainment and educational purposes only.
+        It is not a substitute for a professionally administered IQ test and should not be used for clinical
+        or employment decisions. IQ scores can vary between tests and are influenced by many factors including
+        test conditions, fatigue, and practice effects.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TEST SCREEN ===== -->
+  <div id="test-screen" class="screen">
+    <div class="test-container">
+      <div class="test-header">
+        <div class="test-header-top">
+          <div id="question-category" class="category-badge">
+            <span class="category-icon">🧩</span>
+            <span class="category-name">Pattern Recognition</span>
+          </div>
+          <div id="question-difficulty">
+            <span class="diff-dot" style="background:#00b894"></span>
+            Easy
+          </div>
+        </div>
+        <div id="question-number">Question 1 of 40</div>
+        <div class="progress-bar">
+          <div id="progress-fill" style="width: 2.5%"></div>
+        </div>
+      </div>
+
+      <div class="timer-display">
+        ⏱️ <span id="timer-display">0:00</span>
+      </div>
+
+      <div class="question-card">
+        <div id="question-text">Loading question...</div>
+        <div id="options-container"></div>
+      </div>
+
+      <div class="test-nav">
+        <button class="btn-nav" id="btn-prev">← Previous</button>
+        <button class="btn-nav" id="btn-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESULTS SCREEN ===== -->
+  <div id="results-screen" class="screen">
+    <div class="results-container">
+      <!-- Hero Score -->
+      <div class="results-hero">
+        <div class="result-iq-label">YOUR IQ SCORE</div>
+        <div id="result-iq-number">0</div>
+        <div id="result-classification">Calculating...</div>
+        <div id="result-percentile">Top 50%</div>
+        <p id="result-comparison"></p>
+      </div>
+
+      <!-- Stats -->
+      <div class="results-stats">
+        <div class="stat-card">
+          <div class="stat-label">Correct</div>
+          <div class="stat-value" id="stat-correct">0/40</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Score</div>
+          <div class="stat-value" id="stat-percentage">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Time</div>
+          <div class="stat-value" id="stat-time">0:00</div>
+        </div>
+      </div>
+
+      <!-- Bell Curve -->
+      <div class="bell-curve-section">
+        <div class="section-title">📊 IQ Distribution</div>
+        <canvas id="bell-curve-canvas"></canvas>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="category-breakdown-section">
+        <div class="section-title">📈 Category Breakdown</div>
+        <div id="category-breakdown"></div>
+      </div>
+
+      <!-- Answer Review -->
+      <div class="review-section">
+        <div class="section-title">✅ Answer Review</div>
+        <button id="btn-toggle-review">Show Answer Review ▼</button>
+        <div id="answer-review"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="results-actions">
+        <button class="btn-result primary" id="btn-retry">🔄 Take Test Again</button>
+        <button class="btn-result secondary" id="btn-share">📋 Copy Results</button>
+        <button class="btn-result secondary" id="btn-home">🏠 Home</button>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="landing-disclaimer">
+        <strong>⚠️ Disclaimer:</strong> This IQ test is for entertainment and educational purposes only.
+        Results may vary and should not be considered a clinical assessment. Professional IQ tests
+        are administered by licensed psychologists and involve many more subtests.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HISTORY MODAL ===== -->
+  <div id="history-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">📊 Test History</h2>
+        <button class="modal-close" id="btn-close-history">✕</button>
+      </div>
+      <div id="history-list"></div>
+      <div class="modal-actions">
+        <button class="btn-result secondary" id="btn-clear-history">🗑️ Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/questions.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
