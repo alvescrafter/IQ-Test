@@ -1,5 +1,5 @@
 /**
- * IQ Test Question Bank
+ * Mensa-style practice question bank
  * 40 questions across 5 categories, 8 per category
  * Difficulty: 1=easy, 2=medium, 3=hard
  * Categories: pattern, mathematical, logical, verbal, spatial
@@ -160,9 +160,9 @@ const QUESTIONS = [
     category: 'logical',
     difficulty: 1,
     question: 'All cats are animals. Some animals are pets. Which conclusion is valid?',
-    options: ['All cats are pets', 'Some cats are pets', 'Some pets are cats', 'No cats are pets'],
-    correctAnswer: 2,
-    explanation: 'Since all cats are animals and some animals are pets, it\'s possible that some pets are cats, but we can\'t conclude that all cats are pets or that some cats are definitely pets.'
+    options: ['All cats are pets', 'Some cats are pets', 'Some pets are cats', 'No conclusion follows'],
+    correctAnswer: 3,
+    explanation: 'The statements do not prove that any cats are pets. The pets could be animals that are not cats, so no listed cat/pet relationship must follow.'
   },
   {
     id: 18,
@@ -361,10 +361,10 @@ const QUESTIONS = [
     id: 39,
     category: 'spatial',
     difficulty: 3,
-    question: 'A regular tetrahedron (4 equilateral triangular faces) is painted on all faces, then cut into 4 equal smaller tetrahedra by connecting the midpoints of edges. How many small tetrahedra have exactly 2 painted faces?',
+    question: 'A regular tetrahedron (4 equilateral triangular faces) is painted on all faces. If the midpoints of its edges are connected, the shape separates into 4 corner tetrahedra and 1 central octahedron. How many of the smaller tetrahedra have exactly 2 painted faces?',
     options: ['0', '2', '4', '6'],
     correctAnswer: 0,
-    explanation: 'When you cut a tetrahedron by connecting midpoints, you get 4 smaller tetrahedra at the corners (each with 1 painted face) and 1 central octahedron. None of the small tetrahedra have exactly 2 painted faces — they each have either 1 or 0.'
+    explanation: 'Each corner tetrahedron includes 3 faces from the original painted tetrahedron and 1 new interior face. The central octahedron has 0 painted faces, so none of the smaller tetrahedra have exactly 2 painted faces.'
   },
   {
     id: 40,
@@ -372,8 +372,8 @@ const QUESTIONS = [
     difficulty: 3,
     question: 'You have a 3×3×3 cube made of 27 unit cubes. If you remove the center cube from each of the 6 faces, how many unit cubes remain?',
     options: ['20', '21', '26', '18'],
-    correctAnswer: 0,
-    explanation: 'A 3×3×3 cube has 27 unit cubes. The 6 face-center cubes are all distinct positions. When you remove them, you get 27 - 6 = 21. However, removing the face centers also disconnects the very center cube (which is not on any face but is only connected through the face centers). Since it becomes isolated, the answer is 20 remaining connected unit cubes.'
+    correctAnswer: 1,
+    explanation: 'A 3×3×3 cube has 27 unit cubes. The 6 face-center cubes are all distinct positions, so removing them leaves 27 - 6 = 21 unit cubes.'
   }
 ];
 
@@ -411,7 +411,7 @@ const CATEGORIES = {
   }
 };
 
-// IQ Classification ranges (based on standard IQ classification)
+// IQ-scale classification ranges for informal practice feedback
 const IQ_CLASSIFICATIONS = [
   { min: 0, max: 69, label: 'Extremely Low', color: '#d63031' },
   { min: 70, max: 79, label: 'Borderline', color: '#e17055' },

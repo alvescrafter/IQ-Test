@@ -122,7 +122,7 @@ const UI = {
   renderResults(results) {
     const { finalIQ, percentile, classification, categoryBreakdown, correctCount, totalQuestions, totalTime, percentage } = results;
 
-    // IQ Score display with animation
+    // Practice score display with animation
     this.$('#result-iq-number').textContent = finalIQ;
     this.$('#result-iq-number').style.color = classification.color;
     this.$('#result-classification').textContent = classification.label;
@@ -162,7 +162,7 @@ const UI = {
           <div class="category-bar-header">
             <span class="category-bar-icon">${cat.icon}</span>
             <span class="category-bar-name">${cat.name}</span>
-            <span class="category-bar-score">${data.correct}/${data.total} · IQ ${data.iq}</span>
+            <span class="category-bar-score">${data.correct}/${data.total} · Est. ${data.iq}</span>
           </div>
           <div class="category-bar-track">
             <div class="category-bar-fill" style="width:${data.percentage}%;background:${cat.color}"></div>
@@ -246,7 +246,7 @@ const UI = {
     ctx.fillStyle = classification_color(userIQ);
     ctx.font = 'bold 12px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`IQ ${userIQ}`, userX, padding.top - 5);
+    ctx.fillText(`Est. ${userIQ}`, userX, padding.top - 5);
 
     // X-axis labels
     ctx.fillStyle = 'var(--text-secondary, #636e72)';
@@ -318,7 +318,7 @@ const UI = {
       const item = this.createElement('div', {
         className: 'history-item',
         innerHTML: `
-          <div class="history-score" style="color:${result.classification.color}">IQ ${result.finalIQ}</div>
+          <div class="history-score" style="color:${result.classification.color}">Est. ${result.finalIQ}</div>
           <div class="history-details">
             <div class="history-classification">${result.classification.label}</div>
             <div class="history-date">${date.toLocaleDateString()} ${date.toLocaleTimeString()}</div>

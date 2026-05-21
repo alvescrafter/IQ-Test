@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IQ Test — Measure Your Cognitive Abilities</title>
-  <meta name="description" content="Take a comprehensive IQ test with 40 questions across 5 categories: Pattern Recognition, Mathematical, Logical Reasoning, Verbal Analogies, and Spatial Reasoning.">
+  <title>Mensa-Style Practice Test — Cognitive Readiness Check</title>
+  <meta name="description" content="Take a Mensa-style practice assessment with 40 questions across 5 categories: Pattern Recognition, Mathematical, Logical Reasoning, Verbal Analogies, and Spatial Reasoning.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
   <header class="header">
     <a href="#" class="header-logo" onclick="App.goHome(); return false;">
       <span class="header-logo-icon">🧠</span>
-      <span>IQ Test</span>
+      <span>Mensa-Style Practice</span>
     </a>
     <div class="header-actions">
       <button class="btn-icon" id="theme-toggle" title="Toggle theme">
@@ -31,11 +31,11 @@
     <div class="landing-container">
       <div class="landing-hero">
         <span class="landing-icon">🧠</span>
-        <h1 class="landing-title">Test Your IQ</h1>
+        <h1 class="landing-title">Mensa-Style Practice Test</h1>
         <p class="landing-subtitle">
-          Take a comprehensive cognitive assessment with 40 questions across 5 categories.
-          Measure your pattern recognition, mathematical reasoning, logical thinking,
-          verbal ability, and spatial awareness.
+          Take a challenging cognitive practice assessment with 40 questions across 5 categories.
+          Explore your pattern recognition, mathematical reasoning, logical thinking,
+          verbal ability, and spatial awareness before considering an official supervised test.
         </p>
       </div>
 
@@ -73,10 +73,10 @@
       </div>
 
       <div class="landing-disclaimer">
-        <strong>⚠️ Disclaimer:</strong> This test is designed for entertainment and educational purposes only.
-        It is not a substitute for a professionally administered IQ test and should not be used for clinical
-        or employment decisions. IQ scores can vary between tests and are influenced by many factors including
-        test conditions, fatigue, and practice effects.
+        <strong>⚠️ Important:</strong> This is a Mensa-style practice test, not an official Mensa admission test.
+        Mensa eligibility requires a qualifying score on an approved, standardized intelligence test administered
+        under supervised conditions. Use this result as informal preparation only, not as a clinical, employment,
+        school-placement, or membership qualification score.
       </div>
     </div>
   </div>
@@ -122,7 +122,7 @@
     <div class="results-container">
       <!-- Hero Score -->
       <div class="results-hero">
-        <div class="result-iq-label">YOUR IQ SCORE</div>
+        <div class="result-iq-label">ESTIMATED PRACTICE SCORE</div>
         <div id="result-iq-number">0</div>
         <div id="result-classification">Calculating...</div>
         <div id="result-percentile">Top 50%</div>
@@ -147,7 +147,7 @@
 
       <!-- Bell Curve -->
       <div class="bell-curve-section">
-        <div class="section-title">📊 IQ Distribution</div>
+        <div class="section-title">📊 Reference IQ Distribution</div>
         <canvas id="bell-curve-canvas"></canvas>
       </div>
 
@@ -173,9 +173,8 @@
 
       <!-- Disclaimer -->
       <div class="landing-disclaimer">
-        <strong>⚠️ Disclaimer:</strong> This IQ test is for entertainment and educational purposes only.
-        Results may vary and should not be considered a clinical assessment. Professional IQ tests
-        are administered by licensed psychologists and involve many more subtests.
+        <strong>⚠️ Important:</strong> This practice score is not accepted for Mensa admission and is not a clinical IQ result.
+        Official qualification requires an approved, standardized test administered under supervised conditions.
       </div>
     </div>
   </div>

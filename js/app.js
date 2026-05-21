@@ -239,7 +239,7 @@ const App = {
     // Render results
     UI.renderResults(results);
 
-    // Animate IQ number
+    // Animate practice score number
     setTimeout(() => {
       UI.animateNumber(document.getElementById('result-iq-number'), results.finalIQ, 2000);
     }, 500);
@@ -302,7 +302,7 @@ const App = {
     const classification = document.getElementById('result-classification')?.textContent || '';
     const percentile = document.getElementById('result-percentile')?.textContent || '';
 
-    const text = `🧠 IQ Test Results\n\nIQ Score: ${iq}\nClassification: ${classification}\n${percentile}\n\nTake the test yourself!`;
+    const text = `🧠 Mensa-Style Practice Results\n\nEstimated practice score: ${iq}\nClassification: ${classification}\n${percentile}\n\nNot an official Mensa admission or clinical IQ result.`;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {

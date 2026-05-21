@@ -1,12 +1,12 @@
 /**
- * IQ Scoring Engine
- * Calculates IQ score, percentile, and category breakdowns
- * Uses normal distribution (mean=100, SD=15) matching standard IQ convention
+ * Practice scoring engine.
+ * Produces an IQ-scale estimate for feedback only. It is not normed, supervised,
+ * or accepted as proof of Mensa qualification.
  */
 
 const ScoringEngine = {
   /**
-   * Calculate the overall IQ score from test results
+   * Calculate the overall IQ-scale practice score from test results
    * @param {Array} answers - Array of { questionId, selectedOption, timeSpent }
    * @param {Array} questions - The full question bank
    * @param {number} totalTime - Total time spent on test in seconds
@@ -50,18 +50,18 @@ const ScoringEngine = {
     // Calculate percentage score (weighted)
     const percentage = maxPossibleScore > 0 ? (rawScore / maxPossibleScore) * 100 : 0;
 
-    // Calculate base IQ from percentage using normal distribution mapping
-    // We map the percentage to an IQ score
+    // Calculate base IQ-scale estimate from percentage.
+    // This is a heuristic mapping, not a population-normed IQ conversion.
     const baseIQ = this.percentageToIQ(percentage);
 
-    // Time bonus: slight bonus for completing faster (max +3 IQ points)
+    // Time bonus: slight bonus for completing faster (max +3 points)
     // Average time for 40 questions is ~25 minutes (1500 seconds)
     const timeBonus = this.calculateTimeBonus(totalTime, totalQuestions);
 
-    // Final IQ (clamped to 40-160 range for realism)
+    // Final IQ-scale estimate (clamped to 40-160 range for readability)
     const finalIQ = Math.round(Math.min(160, Math.max(40, baseIQ + timeBonus)));
 
-    // Calculate percentile from IQ
+    // Calculate reference percentile from the IQ-scale estimate
     const percentile = this.iqToPercentile(finalIQ);
 
     // Get classification
@@ -99,13 +99,13 @@ const ScoringEngine = {
   },
 
   /**
-   * Convert percentage score to IQ score
-   * Uses a mapping that distributes scores around mean=100
+   * Convert percentage score to an IQ-scale estimate.
+   * Uses a heuristic mapping centered near 100 for practice feedback.
    * @param {number} percentage - Score percentage (0-100)
-   * @returns {number} Estimated IQ score
+   * @returns {number} Estimated IQ-scale score
    */
   percentageToIQ(percentage) {
-    // Maps percentage score to IQ using a logistic curve
+    // Maps percentage score to an IQ-style scale using a logistic curve
     // Key mapping points:
     // - 0% correct → IQ ~55
     // - 25% correct → IQ ~80
@@ -118,14 +118,14 @@ const ScoringEngine = {
     // Normalize to 0-1
     const x = percentage / 100;
 
-    // Logistic function with parameters tuned for IQ distribution
+    // Logistic function tuned for readable practice feedback
     // k controls steepness, midpoint at 0.50 means 50% maps to ~100
     const k = 0.08;
     const midpoint = 0.50;
 
     const logistic = 1 / (1 + Math.exp(-k * (x - midpoint) * 100));
 
-    // Map logistic output (0-1) to IQ range (55-145)
+    // Map logistic output (0-1) to a familiar 55-145 score range
     const iq = 55 + logistic * 90;
 
     return Math.round(iq);
@@ -135,7 +135,7 @@ const ScoringEngine = {
    * Calculate time bonus for faster completion
    * @param {number} totalTime - Total time in seconds
    * @param {number} totalQuestions - Number of questions
-   * @returns {number} IQ bonus (0-3)
+   * @returns {number} Score bonus (0-3)
    */
   calculateTimeBonus(totalTime, totalQuestions) {
     if (!totalTime || totalTime <= 0) return 0;
@@ -144,7 +144,7 @@ const ScoringEngine = {
     const expectedTime = totalQuestions * 40;
 
     // If completed in less than expected time, give a bonus
-    // Max bonus of 3 IQ points for very fast completion
+    // Max bonus of 3 points for very fast completion
     if (totalTime < expectedTime) {
       const speedRatio = totalTime / expectedTime;
       // Bonus decreases as you take longer
@@ -155,8 +155,8 @@ const ScoringEngine = {
   },
 
   /**
-   * Convert IQ score to percentile using standard normal distribution
-   * @param {number} iq - IQ score
+   * Convert IQ-scale estimate to reference percentile using standard normal distribution
+   * @param {number} iq - IQ-scale estimate
    * @returns {number} Percentile (0-100)
    */
   iqToPercentile(iq) {
@@ -192,8 +192,8 @@ const ScoringEngine = {
   },
 
   /**
-   * Get IQ classification label and color
-   * @param {number} iq - IQ score
+   * Get IQ-scale classification label and color
+   * @param {number} iq - IQ-scale estimate
    * @returns {Object} { label, color }
    */
   getClassification(iq) {
@@ -207,7 +207,7 @@ const ScoringEngine = {
 
   /**
    * Generate bell curve data for visualization
-   * @param {number} userIQ - The user's IQ score
+   * @param {number} userIQ - The user's IQ-scale practice score
    * @returns {Array} Array of { x, y } points for the bell curve
    */
   generateBellCurveData(userIQ) {
@@ -229,20 +229,20 @@ const ScoringEngine = {
   },
 
   /**
-   * Get a comparison description for the IQ score
-   * @param {number} iq - IQ score
+   * Get a comparison description for the practice score
+   * @param {number} iq - IQ-scale estimate
    * @returns {string} Description
    */
   getComparisonDescription(iq) {
-    if (iq >= 145) return 'Your score is in the top 0.1% of the population — exceptionally rare.';
-    if (iq >= 130) return 'Your score places you in the top 2% of the population — qualifying for Mensa membership.';
-    if (iq >= 120) return 'Your score is in the top 10% of the population — well above average.';
-    if (iq >= 110) return 'Your score is above average — higher than about 75% of the population.';
-    if (iq >= 100) return 'Your score is around the population average — in the top 50%.';
-    if (iq >= 90) return 'Your score is in the average range — about 75% of people score at or above this level.';
-    if (iq >= 80) return 'Your score is in the low average range.';
-    if (iq >= 70) return 'Your score is below average.';
-    return 'Your score suggests significant challenges in the tested areas.';
+    if (iq >= 145) return 'This practice result is exceptionally high. Consider an official supervised Mensa or psychologist-administered test if you want a valid qualifying score.';
+    if (iq >= 130) return 'This practice result is in the range often associated with Mensa-level performance, but it does not qualify you for Mensa membership.';
+    if (iq >= 120) return 'This practice result suggests strong performance on these puzzle types.';
+    if (iq >= 110) return 'This practice result suggests above-average performance on these puzzle types.';
+    if (iq >= 100) return 'This practice result is around the reference average for this score scale.';
+    if (iq >= 90) return 'This practice result is in the broad average range on this score scale.';
+    if (iq >= 80) return 'This practice result is below the reference average for this score scale.';
+    if (iq >= 70) return 'This practice result suggests the tested puzzle types were challenging today.';
+    return 'This practice result suggests significant difficulty with the tested puzzle types today.';
   },
 
   /**
